@@ -85,6 +85,15 @@ export default function NoteEditorScreen({ navigation, route }: any) {
           textAlignVertical="top"
         />
       </ScrollView>
+      
+      {/* Floating Save Button */}
+      <TouchableOpacity
+        style={styles.floatingSaveButton}
+        onPress={handleSave}
+        activeOpacity={0.8}
+      >
+        <Text style={styles.floatingSaveButtonText}>💾 Save Note</Text>
+      </TouchableOpacity>
     </KeyboardAvoidingView>
   );
 }
@@ -120,5 +129,24 @@ const styles = StyleSheet.create({
     padding: 16,
     minHeight: 400,
     lineHeight: 24,
+  },
+  floatingSaveButton: {
+    position: 'absolute',
+    bottom: 30,
+    right: 20,
+    backgroundColor: '#4a90e2',
+    paddingHorizontal: 24,
+    paddingVertical: 14,
+    borderRadius: 30,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 6,
+    elevation: 8,
+  },
+  floatingSaveButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '700',
   },
 });
